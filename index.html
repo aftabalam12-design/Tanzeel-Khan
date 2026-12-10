@@ -184,7 +184,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 // Set FORM_ENDPOINT to a form service URL (Formspree, Web3Forms) or your own Worker route. Empty = opens an email draft.
-var FORM_ENDPOINT="";
+var FORM_ENDPOINT="/api/contact";
 var f=document.getElementById("lead"),m=document.getElementById("msg");
 f.addEventListener("submit",function(e){
 e.preventDefault();
