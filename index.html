@@ -16,7 +16,7 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Tanzeel Khan","url":"https://tanzeelkhan.com/","email":"tanzeelpk07@gmail.com","description":"Amazon PPC management, brand management and Walmart Ads for marketplace sellers.","serviceType":["Amazon PPC management","Walmart Ads management","Amazon brand management","PPC audits"],"founder":{"@type":"Person","name":"Tanzeel Khan","jobTitle":"Senior Amazon PPC and Brand Manager"}}
 </script>
 <style>
-:root{--ink:#0e2a30;--deep:#0e3b43;--sig:#ff7a1a;--sigdk:#c2540a;--bg:#f4f7fb;--card:#fff;--line:#d9e2ec;--mut:#52606d;--ok:#0f7b4f}
+:root{--ink:#0e2a30;--deep:#0e3b43;--sig:#ff6b0a;--sigdk:#e0550a;--bg:#f4f7fb;--card:#fff;--line:#d9e2ec;--mut:#52606d;--ok:#0f7b4f}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
@@ -25,12 +25,17 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--sig);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:10;background:rgba(14,59,67,.96);backdrop-filter:blur(6px)}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 0}
+nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 0}
 .logo{color:#fff;font-family:Georgia,serif;font-weight:700;font-size:1.25rem;text-decoration:none}
 .logo b{color:var(--sig)}
-nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap;align-items:center}
 nav ul a{color:#cfe3e6;text-decoration:none;font-size:.95rem}
 nav ul a:hover{color:#fff}
+.nav-cta{display:flex;gap:8px;margin-left:20px}
+.btn-nav{padding:8px 14px;font-size:.85rem;border-radius:6px;background:transparent;border:1px solid #9fd3da;color:#fff;text-decoration:none;font-weight:600}
+.btn-nav:hover{background:rgba(255,255,255,.1)}
+.btn-nav-main{background:var(--sig);border-color:var(--sig);color:#1b1004}
+.btn-nav-main:hover{background:#ff8f3d}
 .hero{background:var(--deep);color:#fff;padding:84px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .role{color:#9fd3da;margin-bottom:14px;font-size:1rem}
@@ -82,16 +87,17 @@ label{font-size:.9rem;color:#cfe3e6;display:grid;gap:5px}
 input,select,textarea{font:inherit;padding:11px 12px;border-radius:6px;border:1px solid #2c6c78;background:#0a2a30;color:#fff;width:100%}
 textarea{min-height:110px;resize:vertical}
 .hp{position:absolute;left:-9999px}
-#msg{min-height:1.4em;font-weight:600;color:#9fd3da}
+#msg{min-height:1.4em;font-weight:600;color:#ff9f3d}
 footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size:.9rem}
-@media(max-width:800px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:800px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}.nav-cta{margin-left:0;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{animation:none;width:var(--w)}}
 </style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main">
 <a href="#" class="logo">Tanzeel <b>Khan</b></a>
-<ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#results" id="navres" hidden>Results</a></li><li><a href="#tools">Tools</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#results" id="navres" hidden>Results</a></li><li><a href="#tools">Tools</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#contact">Contact</a></li></ul>
+<div class="nav-cta"><a href="#results" class="btn btn-nav">Our Results</a><a href="#contact" class="btn btn-nav btn-nav-main">Free Audit</a></div>
 </nav></header>
 
 <main>
@@ -150,14 +156,13 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <p class="sub">PPC, research, analytics and AI platforms.</p>
 <ul class="tools"><li>Amazon Ads Console</li><li>Walmart Connect</li><li>Perpetua</li><li>Pacvue</li><li>Scale Insights</li><li>Helium 10</li><li>Data Dive</li><li>Sellerboard</li><li>Brand Analytics</li><li>Claude</li></ul>
 </div></section>
-
-<section id="faq"><div class="wrap">
-<h2 class="t">Common questions</h2><p class="sub">Short answers before we talk.</p>
-<details><summary>What does the free audit include?</summary><p>A review of your campaign structure, wasted spend, keyword gaps and bidding, with the main fixes I would make first.</p></details>
-<details><summary>Do you work with Walmart as well as Amazon?</summary><p>Yes. I run Walmart Ads through Walmart Connect alongside Amazon campaigns.</p></details>
-<details><summary>How do you judge success?</summary><p>By profit. I track ACoS, TACoS, ROAS and margin together, not clicks or impressions alone.</p></details>
-<details><summary>How soon will I hear back?</summary><p>Send the form below with your marketplace and goals, and I will reply by email.</p></details>
-</div></section>
+<section id="case-studies" class="alt"><div class="wrap">
+<h2 class="t">Case Studies</h2><p class="sub">Real outcomes from client accounts.</p>
+<div class="grid">
+<div class="card"><h3>[Client or category]</h3><p>[Challenge. What you did. Result, e.g. ACoS from __% to __% in __ days.]</p></div>
+<div class="card"><h3>[Client or category]</h3><p>[Challenge. What you did. Result.]</p></div>
+<div class="card"><h3>[Client name, role]</h3><p>"[Approved testimonial quote.]"</p></div>
+</div></div></section>
 
 <section id="contact" class="contact"><div class="wrap">
 <div>
@@ -183,7 +188,6 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <!-- Analytics: in Cloudflare, open Web Analytics, add this site, paste the snippet it gives you here. -->
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
-// Set FORM_ENDPOINT to a form service URL (Formspree, Web3Forms) or your own Worker route. Empty = opens an email draft.
 var FORM_ENDPOINT="/api/contact";
 var f=document.getElementById("lead"),m=document.getElementById("msg");
 f.addEventListener("submit",function(e){
@@ -198,7 +202,6 @@ fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Ac
 .then(function(r){if(!r.ok)throw 0;f.reset();m.textContent="Request sent. I will reply by email."})
 .catch(function(){m.textContent="Could not send. Email tanzeelpk07@gmail.com instead."});
 });
-// Show the Results nav link only when the Results section is live.
 var rs=document.getElementById("results");if(rs&&!rs.hidden){document.getElementById("navres").hidden=false}
 </script>
 </body>
