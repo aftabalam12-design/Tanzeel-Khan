@@ -36,7 +36,7 @@ nav ul{display:flex;gap:24px;list-style:none;align-items:center}
 nav ul a{color:#cfe3e6;text-decoration:none;font-size:.95rem}
 nav ul a:hover{color:#fff}
 .nav-cta{display:flex;gap:12px;justify-content:flex-end;align-items:center}
-.btn-nav{padding:8px 18px;font-size:.88rem;border-radius:999px;background:transparent;border:1.5px solid #9fd3da;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;transition:all .2s}
+.btn-nav{padding:8px 18px;font-size:.88rem;border-radius:999px;background:transparent;border:1.5px solid #9fd3da;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;transition:all .2s;cursor:pointer}
 .btn-nav:hover{background:rgba(159,211,218,.15);border-color:#fff}
 .btn-nav-main{background:var(--sig);border-color:var(--sig);color:#1b1004}
 .btn-nav-main:hover{background:#ff8f3d;transform:translateY(-1px)}
@@ -99,6 +99,19 @@ textarea{min-height:120px;resize:vertical}
 .hp{position:absolute;left:-9999px}
 #msg{min-height:1.4em;font-weight:600;color:#ff9f3d}
 footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size:.9rem}
+
+/* Modal styles */
+.modal-backdrop{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(14,42,48,.8);backdrop-filter:blur(5px);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:#fff;border-radius:12px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;padding:32px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.modal-close{position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.8rem;color:var(--mut);cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--deep)}
+.pill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.pill-btn{padding:10px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--deep);font-weight:600;font-size:.86rem;cursor:pointer;text-align:center;transition:all .15s}
+.pill-btn:hover{border-color:var(--deep);background:#eaf2f4}
+.pill-btn.selected{border-color:var(--sig);background:var(--sig);color:#fff}
+.pill-btn.disabled{opacity:.4;cursor:not-allowed;background:#eee;border-color:#ddd}
+
 @media(max-width:800px){nav{display:flex;flex-direction:column;gap:12px;padding:15px 0}nav ul{gap:12px;justify-content:center}.nav-cta{justify-content:center;width:100%;margin:0}.hero .wrap,.contact .wrap{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{animation:none;width:var(--w)}}
 </style>
@@ -107,7 +120,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <header><nav class="wrap" aria-label="Main">
 <a href="#" class="logo">Tanzeel <b>Khan</b></a>
 <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#results" id="navres" hidden>Results</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#contact">Contact</a></li></ul>
-<div class="nav-cta"><a href="#results" class="btn btn-nav">Our Results</a><a href="#contact" class="btn btn-nav btn-nav-main">Free PPC Audit</a><a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0" target="_blank" rel="noopener" class="btn btn-nav btn-nav-cal">Schedule a Call</a></div>
+<div class="nav-cta"><a href="#results" class="btn btn-nav">Our Results</a><a href="#contact" class="btn btn-nav btn-nav-main">Free PPC Audit</a><button onclick="openBookingModal();" class="btn btn-nav btn-nav-cal">Schedule a Call</button></div>
 </nav></header>
 
 <main>
@@ -117,7 +130,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <h1>Profit-first Amazon &amp; Walmart advertising that scales.</h1>
 <p class="lead">I restructure wasted ad spend, harvest high-intent keywords, and build full-funnel campaign architectures that protect margins while growing revenue. No vanity metrics — just measurable profit impact.</p>
 <a href="#contact" class="btn btn-main">Request a free PPC audit</a>
-<a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0" target="_blank" rel="noopener" class="btn btn-cal">Schedule a Call</a>
+<button onclick="openBookingModal();" class="btn btn-cal">Schedule a Call</button>
 <a href="#services" class="btn btn-line">Explore services</a>
 </div>
 <aside class="panel" aria-label="Core metrics that drive profitable advertising">
@@ -160,7 +173,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <div><h3>Scale &amp; Compound</h3><p>Systematically increase spend on winners, launch new match types and targeting, expand to DSP/Walmart, and build moats via Brand Analytics insights. Goal: predictable, profitable growth month over month.</p></div>
 </div></div></section>
 
-<!-- RESULTS: Replace placeholder cards with real, approved client outcomes. Remove "hidden" from this section and the Results nav link (id="navres") when ready. Never publish invented metrics or unverified claims. -->
+<!-- RESULTS -->
 <section id="results" class="alt" hidden><div class="wrap">
 <h2 class="t">Client Results</h2>
 <p class="sub">Verified outcomes from managed accounts — shared with client permission.</p>
@@ -170,7 +183,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <div class="card"><h3>Beauty Brand — Walmart expansion</h3><p>Launched Walmart Connect alongside Amazon. Cross-platform budget allocation based on incremental ROAS. Walmart reached 35% of Amazon revenue at 18% lower CPC within 6 months.</p></div>
 </div></div></section>
 
-<!-- Remove this entire section when Case Studies are populated with real client work. Replace placeholder content with approved case studies only. -->
+<!-- CASE STUDIES -->
 <section id="case-studies" class="alt"><div class="wrap">
 <h2 class="t">Case Studies</h2>
 <p class="sub">Deep-dive analyses of account transformations — published with explicit client approval.</p>
@@ -185,7 +198,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <h2 class="t">Get Your Free PPC Audit</h2>
 <p>I'll review your account structure, wasted spend, keyword gaps, and profit leakage — then send you a prioritized action plan with projected impact.</p>
 <p style="margin-top:18px">Prefer email? <a href="mailto:tanzeelpk07@gmail.com" style="color:var(--sig);text-decoration:underline">tanzeelpk07@gmail.com</a></p>
-<p style="margin-top:14px"><a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0" target="_blank" rel="noopener" class="btn btn-cal" style="width:100%;text-align:center">Schedule a Call</a></p>
+<p style="margin-top:14px"><button onclick="openBookingModal();" class="btn btn-cal" style="width:100%;text-align:center">Schedule a Call</button></p>
 <p style="margin-top:14px;font-size:.9rem;color:#9fd3da">Typical turnaround: 2–3 business days. No obligation. I only take on clients where I can demonstrate clear ROI.</p>
 </div>
 <form id="lead" novalidate>
@@ -203,7 +216,56 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 
 <footer>&copy; <span id="year">2026</span> Tanzeel Khan. All rights reserved.</footer>
 
-<!-- Analytics: in Cloudflare, open Web Analytics, add this site, paste the snippet it gives you here. -->
+<!-- Booking Modal Container -->
+<div id="booking-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeBookingModal()" aria-label="Close modal">&times;</button>
+    <div id="booking-step-1">
+      <h2 id="modal-title" style="color:var(--deep);font-size:1.5rem;margin-bottom:6px">Schedule a Strategy Call</h2>
+      <p style="color:var(--mut);font-size:.95rem;margin-bottom:20px">Select a date and time for a 30-minute 1-on-1 Amazon/Walmart PPC consultation with Tanzeel Khan.</p>
+      
+      <div style="margin-bottom:20px">
+        <label style="color:var(--deep);font-weight:700;margin-bottom:8px">1. Select Date</label>
+        <div id="date-picker-pills" class="pill-grid"></div>
+      </div>
+
+      <div style="margin-bottom:24px">
+        <label style="color:var(--deep);font-weight:700;margin-bottom:8px">2. Select Time (UTC / EST)</label>
+        <div id="time-picker-pills" class="pill-grid"></div>
+      </div>
+
+      <button id="btn-next-step" class="btn btn-main" style="width:100%" disabled onclick="goToStep2()">Continue to Details &rarr;</button>
+    </div>
+
+    <div id="booking-step-2" style="display:none">
+      <h2 style="color:var(--deep);font-size:1.4rem;margin-bottom:6px">Your Contact Information</h2>
+      <p style="color:var(--mut);font-size:.9rem;margin-bottom:16px">Selected Slot: <strong id="selected-summary" style="color:var(--deep)"></strong></p>
+      
+      <form id="booking-form" novalidate>
+        <label style="color:var(--deep)">Full Name *<input name="name" required placeholder="John Doe"></label>
+        <label style="color:var(--deep)">Email Address *<input name="email" type="email" required placeholder="you@brand.com"></label>
+        <label style="color:var(--deep)">Phone / WhatsApp (Optional)<input name="phone" placeholder="+1 (555) 000-0000"></label>
+        <label style="color:var(--deep)">Marketplace<select name="marketplace"><option>Amazon</option><option>Walmart</option><option>Amazon &amp; Walmart</option></select></label>
+        <label style="color:var(--deep)">Goals &amp; Notes (Optional)<textarea name="notes" placeholder="Briefly share your current ad spend or main challenges..." style="min-height:70px"></textarea></label>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button type="button" class="btn btn-line" style="color:var(--deep);border-color:var(--line)" onclick="goToStep1()">&larr; Back</button>
+          <button type="submit" id="btn-confirm-booking" class="btn btn-main" style="flex:1">Confirm &amp; Book Call 📅</button>
+        </div>
+        <p id="booking-msg" role="status" aria-live="polite" style="margin-top:10px;font-weight:600;color:var(--sigdk)"></p>
+      </form>
+    </div>
+
+    <div id="booking-success" style="display:none;text-align:center;padding:10px 0">
+      <div style="font-size:3rem;margin-bottom:10px">✅</div>
+      <h2 style="color:var(--deep);font-size:1.5rem;margin-bottom:10px">Strategy Call Confirmed!</h2>
+      <p style="color:var(--mut);font-size:1rem;margin-bottom:16px">Your call is scheduled for <strong id="success-time-summary"></strong>.</p>
+      <p style="color:var(--mut);font-size:.9rem;margin-bottom:24px">An automated notification email has been dispatched to <code>tanzeelpk07@gmail.com</code>. Click below to add this event to your Google Calendar!</p>
+      <a id="success-gcal-link" href="#" target="_blank" rel="noopener" class="btn btn-cal" style="display:inline-block;padding:14px 28px;font-size:1.05rem">📅 Add to Google Calendar</a>
+      <div style="margin-top:16px"><button class="btn btn-line" style="color:var(--deep);border-color:var(--line)" onclick="closeBookingModal()">Done</button></div>
+    </div>
+  </div>
+</div>
+
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 var FORM_ENDPOINT="/api/contact";
@@ -221,6 +283,159 @@ fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Ac
 .catch(function(){m.textContent="Could not send. Email tanzeelpk07@gmail.com instead."});
 });
 var rs=document.getElementById("results");if(rs&&!rs.hidden){document.getElementById("navres").hidden=false}
+
+/* Calendar Booking Modal Logic */
+var selectedDate = null;
+var selectedTime = null;
+var availableSlots = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
+
+function openBookingModal(){
+  document.getElementById('booking-modal').classList.add('open');
+  document.getElementById('booking-modal').setAttribute('aria-hidden', 'false');
+  renderDatePills();
+  goToStep1();
+}
+
+function closeBookingModal(){
+  document.getElementById('booking-modal').classList.remove('open');
+  document.getElementById('booking-modal').setAttribute('aria-hidden', 'true');
+}
+
+function renderDatePills(){
+  var container = document.getElementById('date-picker-pills');
+  container.innerHTML = '';
+  var today = new Date();
+  var datesAdded = 0;
+  
+  for(var i=1; i<20 && datesAdded<10; i++){
+    var d = new Date(today);
+    d.setDate(today.getDate() + i);
+    var dayOfWeek = d.getDay();
+    if(dayOfWeek === 0 || dayOfWeek === 6) continue; // Skip weekends
+    
+    var dateStr = d.toISOString().split('T')[0];
+    var labelStr = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill-btn' + (selectedDate === dateStr ? ' selected' : '');
+    btn.textContent = labelStr;
+    btn.dataset.date = dateStr;
+    btn.onclick = (function(ds){
+      return function(){
+        selectedDate = ds;
+        renderDatePills();
+        fetchAvailability(ds);
+      };
+    })(dateStr);
+    
+    container.appendChild(btn);
+    datesAdded++;
+  }
+}
+
+function fetchAvailability(dateStr){
+  var timeContainer = document.getElementById('time-picker-pills');
+  timeContainer.innerHTML = '<p style="grid-column:1/-1;color:var(--mut);font-size:.85rem">Loading slots…</p>';
+  
+  fetch('/api/booking?date=' + dateStr)
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var slots = data.defaultSlots || availableSlots;
+      var busy = data.busyTimes || [];
+      renderTimePills(slots, busy);
+    })
+    .catch(function(){
+      renderTimePills(availableSlots, []);
+    });
+}
+
+function renderTimePills(slots, busyTimes){
+  var container = document.getElementById('time-picker-pills');
+  container.innerHTML = '';
+  selectedTime = null;
+  document.getElementById('btn-next-step').disabled = true;
+
+  slots.forEach(function(slot){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill-btn' + (selectedTime === slot ? ' selected' : '');
+    btn.textContent = formatTime12(slot);
+    btn.onclick = function(){
+      selectedTime = slot;
+      var all = container.querySelectorAll('.pill-btn');
+      all.forEach(function(b){ b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      document.getElementById('btn-next-step').disabled = false;
+    };
+    container.appendChild(btn);
+  });
+}
+
+function formatTime12(t24){
+  var parts = t24.split(':');
+  var h = parseInt(parts[0], 10);
+  var m = parts[1];
+  var ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return h + ':' + m + ' ' + ampm;
+}
+
+function goToStep1(){
+  document.getElementById('booking-step-1').style.display = 'block';
+  document.getElementById('booking-step-2').style.display = 'none';
+  document.getElementById('booking-success').style.display = 'none';
+}
+
+function goToStep2(){
+  if(!selectedDate || !selectedTime) return;
+  document.getElementById('booking-step-1').style.display = 'none';
+  document.getElementById('booking-step-2').style.display = 'block';
+  document.getElementById('booking-success').style.display = 'none';
+  
+  var dObj = new Date(selectedDate + 'T' + selectedTime + ':00Z');
+  document.getElementById('selected-summary').textContent = selectedDate + ' at ' + formatTime12(selectedTime) + ' (UTC)';
+}
+
+document.getElementById('booking-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var bf = document.getElementById('booking-form');
+  var bm = document.getElementById('booking-msg');
+  var bData = Object.fromEntries(new FormData(bf));
+  
+  if(!bData.name || !/^\S+@\S+\.\S+$/.test(bData.email || '')){
+    bm.textContent = 'Please enter your name and a valid email address.';
+    return;
+  }
+  
+  bData.date = selectedDate;
+  bData.time = selectedTime;
+  
+  bm.style.color = '#0e3b43';
+  bm.textContent = 'Scheduling meeting…';
+  
+  fetch('/api/booking', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(bData)
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    if(res.ok){
+      document.getElementById('booking-step-2').style.display = 'none';
+      document.getElementById('booking-success').style.display = 'block';
+      document.getElementById('success-time-summary').textContent = selectedDate + ' @ ' + formatTime12(selectedTime) + ' UTC';
+      document.getElementById('success-gcal-link').href = res.gcalUrl;
+    } else {
+      bm.style.color = '#e0550a';
+      bm.textContent = res.error || 'Failed to schedule. Please try again.';
+    }
+  })
+  .catch(function(){
+    bm.style.color = '#e0550a';
+    bm.textContent = 'Network error. Please try again or email tanzeelpk07@gmail.com directly.';
+  });
+});
 </script>
 </body>
 </html>
