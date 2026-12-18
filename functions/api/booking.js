@@ -1,152 +1,144 @@
-// Cloudflare Pages Function: /api/booking
-// Google Calendar integration & booking notifications for tanzeelpk07@gmail.com
-
 export async function onRequestGet(context) {
   const apiKey = context.env.GOOGLE_CALENDAR_API_KEY || 'AIzaSyCWiYhwHIfRdFkeOadnLQyT7XNPtdmcdYA';
   const calendarId = encodeURIComponent('tanzeelpk07@gmail.com');
   const url = new URL(context.request.url);
   const dateStr = url.searchParams.get('date');
 
-  const defaultSlots = [
-    '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
-    '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'
-  ];
-
   if (!dateStr) {
-    return new Response(JSON.stringify({ ok: true, defaultSlots, busyTimes: [] }), {
-      status: 200,
-      headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' },
+    return new Response(JSON.stringify({ error: 'date parameter required (YYYY-MM-DD)' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' }
     });
   }
 
+  const startOfDay = `${dateStr}T00:00:00Z`;
+  const endOfDay = `${dateStr}T23:59:59Z`;
+
+  const gcalUrl = `https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?key=${apiKey}&timeMin=${startOfDay}&timeMax=${endOfDay}&singleEvents=true&orderBy=startTime`;
+
   try {
-    const timeMin = new Date(`${dateStr}T00:00:00Z`).toISOString();
-    const timeMax = new Date(`${dateStr}T23:59:59Z`).toISOString();
+    const resp = await fetch(gcalUrl);
+    let busySlots = [];
 
-    const gRes = await fetch(
-      `https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?key=${apiKey}&timeMin=${timeMin}&timeMax=${timeMax}&singleEvents=true`,
-      { headers: { Accept: 'application/json' } }
-    );
-
-    let busyTimes = [];
-    if (gRes.ok) {
-      const gData = await gRes.json();
-      if (gData.items && Array.isArray(gData.items)) {
-        busyTimes = gData.items.map(item => ({
-          start: item.start?.dateTime || item.start?.date,
-          end: item.end?.dateTime || item.end?.date,
+    if (resp.ok) {
+      const data = await resp.json();
+      busySlots = (data.items || [])
+        .filter(e => e.status !== 'cancelled')
+        .map(e => ({
+          start: e.start?.dateTime || e.start?.date,
+          end: e.end?.dateTime || e.end?.date
         }));
-      }
+    } else if (resp.status === 401 || resp.status === 404) {
+      // Calendar not publicly accessible - fall back to all slots available
+      console.warn(`Calendar not accessible via API key (status: ${resp.status}). Falling back to all slots available.`);
+    } else {
+      const err = await resp.text();
+      return new Response(JSON.stringify({ error: 'Google Calendar API error', details: err }), {
+        status: 502,
+        headers: { 'Content-Type': 'application/json' }
+      });
     }
 
-    return new Response(JSON.stringify({ ok: true, date: dateStr, defaultSlots, busyTimes }), {
-      status: 200,
-      headers: { 
-        'content-type': 'application/json',
-        'cache-control': 'public, max-age=60',
-        'access-control-allow-origin': '*'
-      },
+    const availableSlots = generateAvailableSlots(dateStr, busySlots);
+    return new Response(JSON.stringify({ date: dateStr, availableSlots, busySlots }), {
+      headers: { 'Content-Type': 'application/json' }
     });
   } catch (err) {
-    return new Response(JSON.stringify({ ok: true, date: dateStr, defaultSlots, busyTimes: [] }), {
-      status: 200,
-      headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' },
+    return new Response(JSON.stringify({ error: 'Failed to fetch calendar', details: err.message }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' }
     });
   }
 }
 
-export async function onRequestPost(context) {
-  const data = await context.request.json().catch(() => null);
+function generateAvailableSlots(dateStr, busySlots) {
+  const defaultSlots = [
+    '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+    '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
+    '16:00', '16:30'
+  ];
 
-  if (!data || !data.name || !/^\S+@\S+\.\S+$/.test(data.email || '') || !data.date || !data.time) {
-    return new Response(JSON.stringify({ ok: false, error: 'Name, valid email, date, and time slot are required.' }), {
-      status: 400,
-      headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' },
-    });
+  const busySet = new Set();
+  for (const busy of busySlots) {
+    if (busy.start && busy.start.includes('T')) {
+      const startHour = busy.start.split('T')[1].substring(0, 5);
+      const endHour = busy.end?.split('T')[1]?.substring(0, 5) || '23:59';
+      for (const slot of defaultSlots) {
+        if (slot >= startHour && slot < endHour) {
+          busySet.add(slot);
+        }
+      }
+    }
   }
 
-  const [year, month, day] = data.date.split('-');
-  const [hours, minutes] = data.time.split(':');
-  
-  const startDate = new Date(Date.UTC(year, month - 1, day, hours, minutes));
-  const endDate = new Date(startDate.getTime() + 30 * 60 * 1000);
+  return defaultSlots
+    .filter(slot => !busySet.has(slot))
+    .map(time => `${dateStr}T${time}:00Z`);
+}
 
-  const formatGCalDate = (d) => d.toISOString().replace(/-|:|\.\d\d\d/g, '');
-  
-  const title = encodeURIComponent(`Amazon/Walmart PPC Strategy Call: Tanzeel Khan & ${data.name}`);
-  const details = encodeURIComponent(
-    `Client Name: ${data.name}\nClient Email: ${data.email}\nPhone: ${data.phone || 'N/A'}\nMarketplace: ${data.marketplace || 'N/A'}\nGoals/Notes: ${data.notes || 'N/A'}\n\nOrganizer: Tanzeel Khan (tanzeelpk07@gmail.com)`
-  );
-  const dates = `${formatGCalDate(startDate)}/${formatGCalDate(endDate)}`;
-  
-  const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&add=${encodeURIComponent(data.email)}&add=tanzeelpk07%40gmail.com`;
+export async function onRequestPost(context) {
+  try {
+    const body = await context.request.json();
+    const { date, time, name, email, company, message } = body;
 
-  const accountId = context.env.CF_ACCOUNT_ID || '69f3908b149fc47db8cc0059d9ff09e4';
-  const apiToken = context.env.CF_EMAIL_API_TOKEN;
+    if (!date || !time || !name || !email) {
+      return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
 
-  let emailSent = false;
-  if (apiToken) {
-    const textBody = [
-      '📅 NEW MEETING SCHEDULED!',
-      '----------------------------------------',
-      'Client Name: ' + data.name,
-      'Client Email: ' + data.email,
-      'Phone: ' + (data.phone || 'Not provided'),
-      'Marketplace: ' + (data.marketplace || 'Not specified'),
-      'Date & Time: ' + data.date + ' at ' + data.time + ' UTC (30 mins)',
-      'Goals / Notes: ' + (data.notes || 'None'),
-      '----------------------------------------',
-      'Add to Google Calendar:',
-      gcalUrl,
-    ].join('\n');
+    const startTime = new Date(`${date}T${time}:00Z`);
+    const endTime = new Date(startTime.getTime() + 30 * 60 * 1000);
 
-    try {
-      const emailRes = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/send`, {
+    const formatForGCal = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent('Strategy Call with Tanzeel Khan - Amazon PPC & Walmart Connect Expert')}` +
+      `&dates=${formatForGCal(startTime)}/${formatForGCal(endTime)}` +
+      `&details=${encodeURIComponent(`Client: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\n\nNotes: ${message || 'No additional notes'}`)}` +
+      `&location=${encodeURIComponent('Google Meet (link will be provided)')}` +
+      `&add=${encodeURIComponent('tanzeelpk07@gmail.com')}`;
+
+    const accountId = context.env.CF_ACCOUNT_ID || '69f3908b149fc47db8cc0059d9ff09e4';
+    const emailToken = context.env.CF_EMAIL_API_TOKEN;
+
+    if (emailToken) {
+      const emailResp = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/email/messages`, {
         method: 'POST',
         headers: {
-          'Authorization': 'Bearer ' + apiToken,
-          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${emailToken}`,
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: { address: 'contact@tanzeelkhan.com', name: 'Tanzeel Khan Calendar' },
+          from: { address: 'bookings@tanzeelkhan.com', name: 'Tanzeel Khan Bookings' },
           to: [{ address: 'tanzeelpk07@gmail.com', name: 'Tanzeel Khan' }],
-          subject: `📅 Strategy Call Booked: ${data.name} (${data.date} @ ${data.time} UTC)`,
-          text: textBody,
-          html: `<div style="font-family:sans-serif;line-height:1.6;color:#111;max-width:600px;margin:0 auto;padding:20px;border:1px solid #e1e8ed;border-radius:8px">
-            <h2 style="color:#0e3b43;margin-top:0">📅 New Strategy Call Booked!</h2>
-            <p><strong>Client Name:</strong> ${data.name}</p>
-            <p><strong>Client Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
-            <p><strong>Phone:</strong> ${data.phone || 'N/A'}</p>
-            <p><strong>Marketplace:</strong> ${data.marketplace || 'N/A'}</p>
-            <p><strong>Date & Time:</strong> <code>${data.date} at ${data.time} UTC</code> (30 Mins)</p>
-            <p><strong>Goals & Notes:</strong> ${data.notes || 'None'}</p>
-            <hr style="border:none;border-top:1px solid #ddd;margin:20px 0" />
-            <a href="${gcalUrl}" target="_blank" style="display:inline-block;padding:12px 24px;background:#4285f4;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold">📅 Add to Google Calendar</a>
-          </div>`,
-        }),
+          subject: `New Booking: ${name} - ${date} at ${time} UTC`,
+          text: `New booking request received:\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nDate: ${date}\nTime: ${time} UTC (30 min)\n\nMessage: ${message || 'No additional notes'}\n\nGoogle Calendar: ${gcalUrl}`,
+          html: `<p><strong>New booking request received:</strong></p>
+<p>Name: ${name}<br>
+Email: ${email}<br>
+Company: ${company || 'N/A'}<br>
+Date: ${date}<br>
+Time: ${time} UTC (30 min)</p>
+<p>Message: ${message || 'No additional notes'}</p>
+<p><a href="${gcalUrl}">Add to Google Calendar</a></p>`
+        })
       });
-      emailSent = emailRes.ok;
-    } catch (e) {
-      console.error('Email notification error:', e);
-    }
-  }
 
-  return new Response(
-    JSON.stringify({
-      ok: true,
-      message: 'Appointment scheduled successfully!',
-      gcalUrl: gcalUrl,
-      emailSent: emailSent,
-      details: {
-        name: data.name,
-        email: data.email,
-        date: data.date,
-        time: data.time,
-      },
-    }),
-    {
-      status: 200,
-      headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' },
+      if (!emailResp.ok) {
+        const err = await emailResp.text();
+        console.error('Email sending failed:', err);
+      }
     }
-  );
+
+    return new Response(JSON.stringify({ success: true, gcalUrl }), {
+      headers: { 'Content-Type': 'application/json' }
+    });
+  } catch (err) {
+    return new Response(JSON.stringify({ error: 'Booking failed', details: err.message }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
 }
