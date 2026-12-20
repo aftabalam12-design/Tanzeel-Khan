@@ -3,9 +3,10 @@
   "configurations": [
     {
       "name": "preview-tanzeel-khan",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["serve", ".", "-p", "3000"],
-      "port": 3000
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["http-server", "C:/tmp/tanzeel-khan", "-p", "3001", "--cors"],
+      "url": "http://localhost:3001",
+      "port": 3001
     }
   ]
 }
