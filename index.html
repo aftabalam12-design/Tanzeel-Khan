@@ -328,6 +328,9 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	  .brand-item img:hover {
 	    opacity: 1;
 	  }
+	  .brand-item img.dark-logo {
+	    filter: invert(1) brightness(0.2); /* Make white logo dark for white background */
+	  }
 	  .brand-item p {
 	    font-size: 0.8rem;
 	    color: #52606d;
@@ -365,7 +368,8 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	    [...logos, ...logos].forEach(logo => {
 	      const div = document.createElement('div');
 	      div.className = 'brand-item';
-	      div.innerHTML = `<img src="${logo.src}" alt="${logo.name}"><p>${logo.name}</p>`;
+	      const imgClass = logo.name === "Nutriworth" ? " class=\"dark-logo\"" : "";
+		      div.innerHTML = `<img src="${logo.src}" alt="${logo.name}"${imgClass}><p>${logo.name}</p>`;
 	      slider.appendChild(div);
 	    });
 	  }
