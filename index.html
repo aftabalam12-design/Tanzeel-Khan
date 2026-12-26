@@ -368,7 +368,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	    [...logos, ...logos].forEach(logo => {
 	      const div = document.createElement('div');
 	      div.className = 'brand-item';
-	      const imgClass = (logo.name === "Nutriworth" || logo.name === "Black Oak LEDs") ? " class=\"dark-logo\"" : "";
+	      const imgClass = (logo.name === "Nutriworth" || logo.name === "Black Oak LEDs" || logo.name === "Evolve Ads Agency") ? " class=\"dark-logo\"" : "";
 		      div.innerHTML = `<img src="${logo.src}" alt="${logo.name}"${imgClass}><p>${logo.name}</p>`;
 	      slider.appendChild(div);
 	    });
