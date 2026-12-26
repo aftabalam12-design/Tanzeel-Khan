@@ -66,20 +66,20 @@ nav ul a:hover { color: #fff; }
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
 }
 .btn-nav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 38px;
+  padding: 6px 10px;
   border: 1.5px solid #9fd3da;
   border-radius: 8px;
   background: transparent;
   color: #fff;
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.2;
   font-weight: 600;
   white-space: nowrap;
@@ -109,7 +109,7 @@ nav ul a:hover { color: #fff; }
 .booking-success h3{color:var(--ok);margin-bottom:12px}
 .booking-success p{color:var(--mut);margin-bottom:8px}
 .booking-success .btn-cal{margin-top:16px;display:inline-block}
-.hero{background:var(--deep);color:#fff;padding:84px 0 72px}
+.hero{background:var(--deep);color:#fff;padding:21px 0 72px}
 .hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:1040px;padding:0 20px}
 .role{color:#9fd3da;margin-bottom:14px;font-size:1rem}
 h1{font-size:clamp(2.1rem,5vw,3.3rem);margin-bottom:18px}
@@ -217,7 +217,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     padding: 10px 0;
   }
 
@@ -247,7 +247,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
     max-width: 160px;
     text-align: center;
     justify-content: center;
-    min-height: 40px;
+    min-height: 38px;
     padding: 6px 4px;
     font-size: 0.78rem;
     white-space: nowrap;
@@ -255,7 +255,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 }
 
 @media(max-width:768px){
-	.hero{padding:48px 0 36px}
+	.hero{padding:12px 0 36px}
 	.hero .wrap{max-width:100%;padding:0 16px}
 	.role{font-size:.9rem}
 	h1{font-size:2.2rem}
@@ -271,14 +271,14 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	.modal-box{max-width:95%;padding:24px}
 	.contact .wrap{grid-template-columns:1fr;gap:32px}
 }
-@media(max-width:1024px){.hero{padding:80px 0 64px}.hero .wrap{max-width:640px}.contact{padding:64px 0}}
+@media(max-width:1024px){.hero{padding:40px 0 64px}.hero .wrap{max-width:640px}.contact{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{animation:none;width:var(--w)}}
 </style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main">
 <a href="#" class="logo">Tanzeel <b>Khan</b></a>
-<ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#results">Our Results</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#results">Results</a></li><li><a href="#contact">Contact</a></li></ul>
 <div class="nav-cta"><a href="#contact" class="btn btn-nav btn-nav-main">Free PPC Audit</a><button class="btn btn-nav btn-nav-cal" onclick="openBookingModal()">Schedule a Call</button></div>
 </nav></header>
 
@@ -294,7 +294,87 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 </div>
 </div></div>
 
-<section id="about"><div class="wrap">
+	<style>
+	  .brand-slider-wrapper {
+	    overflow: hidden;
+	    padding: 30px 0;
+	    background: #0b2228;
+	    border-top: 1px solid #164a54;
+	    border-bottom: 1px solid #164a54;
+	  }
+	  .brand-slider {
+	    display: flex;
+	    gap: 48px;
+	    animation: slide 35s linear infinite;
+	    width: max-content;
+	  }
+	  .brand-slider:hover {
+	    animation-play-state: paused;
+	  }
+	  .brand-item {
+	    display: flex;
+	    flex-direction: column;
+	    align-items: center;
+	    gap: 8px;
+	    min-width: 140px;
+	    text-align: center;
+	  }
+	  .brand-item img {
+	    height: 48px;
+	    width: auto;
+	    max-width: 120px;
+	    object-fit: contain;
+	    filter: brightness(0) invert(1);
+	    opacity: 0.85;
+	    transition: opacity .2s;
+	  }
+	  .brand-item img:hover {
+	    opacity: 1;
+	  }
+	  .brand-item p {
+	    font-size: 0.8rem;
+	    color: #9fd3da;
+	    font-weight: 500;
+	  }
+	  @keyframes slide {
+	    from { transform: translateX(0); }
+	    to { transform: translateX(-50%); }
+	  }
+	</style>
+	<div class="brand-slider-wrapper">
+	  <div class="brand-slider" id="brandSlider"></div>
+	</div>
+
+	<script>
+	  const logos = [
+	    { name: "Black Oak LEDs", src: "images/logos/Black%20Oak%20LEDs.avif" },
+	    { name: "Clayton Custom Pics", src: "images/logos/Clayton%20Custom%20Pics.svg" },
+	    { name: "Evolve Ads Agency", src: "images/logos/Evolve%20Ads%20Agency.png" },
+	    { name: "Grillbot", src: "images/logos/Grillbot.avif" },
+	    { name: "Head Hunters Natural", src: "images/logos/Head%20Hunters%20Natural.avif" },
+	    { name: "Heavenly Pool Supplies", src: "images/logos/Heavenly%20Pool%20Supplies.png" },
+	    { name: "Nice Paws", src: "images/logos/Nice%20Paws.png" },
+	    { name: "Nicky Bigs Novelties", src: "images/logos/Nicky%20Bigs%20Novelties.jpg" },
+	    { name: "Nutriworth", src: "images/logos/Nutriworth.avif" },
+	    { name: "Parrot Essentials", src: "images/logos/Parrot%20Essentials.webp" },
+	    { name: "Rimona's & Co.", src: "images/logos/Rimona%27s%20%26%20Co.avif" },
+	    { name: "Scooby Cheww", src: "images/logos/Scooby%20Cheww.webp" },
+	    { name: "The Ball Squad", src: "images/logos/The Ball Squad.png" },
+	    { name: "USA Distribution", src: "images/logos/USA_Destribution.png" }
+	  ];
+
+	  const slider = document.getElementById('brandSlider');
+	  if (slider) {
+	    [...logos, ...logos].forEach(logo => {
+	      const div = document.createElement('div');
+	      div.className = 'brand-item';
+	      div.innerHTML = `<img src="${logo.src}" alt="${logo.name}"><p>${logo.name}</p>`;
+	      slider.appendChild(div);
+	    });
+	  }
+	</script>
+
+	<section id="about"><div class="wrap">
 <h2 class="t">About Tanzeel Khan</h2>
 <p class="sub">Senior Amazon PPC & Brand Manager delivering profit-first advertising for marketplace brands.</p>
 <p style="max-width:48em;color:var(--mut)">I specialize in turning unprofitable ad accounts into scalable growth engines. My approach combines deep platform expertise — Amazon Sponsored Products, Sponsored Brands, Sponsored Display, DSP, and Walmart Connect — with a brand-owner mindset: every dollar of ad spend must earn its keep at the contribution-margin level.</p>
