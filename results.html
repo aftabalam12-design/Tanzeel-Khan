@@ -465,8 +465,6 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
   resultModalBackdrop.addEventListener('click', (e) => { if (e.target === resultModalBackdrop) closeResultModal(); });
 	</script>
 	<div class="result-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1200px;margin:0 auto">
-	  <!-- Result cards will be populated by JS -->
-	</div>
 	<!-- Individual result items -->
 	<div class="result-item" data-index="0" data-images="['images/PNL%20Comparison%20(1).png', 'images/PNL%20Comparison%20(1).webp']">
 	  <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;">
@@ -673,7 +671,7 @@ f.addEventListener("submit",function(e){
 	.catch(function(){m.textContent="Could not send. Email tanzeelpk07@gmail.com instead."});
 });
 
-var rs=document.getElementById("results");if(rs&&!rs.hidden){document.getElementById("navres").hidden=false}
+var rs=document.getElementById("results");var nr=document.getElementById("navres");if(rs&&!rs.hidden&&nr){nr.hidden=false}
 
 // Booking Modal Logic
 var selectedDate=null,selectedTime=null;
