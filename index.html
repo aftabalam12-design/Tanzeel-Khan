@@ -278,7 +278,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <body>
 <header><nav class="wrap" aria-label="Main">
 <a href="#" class="logo">Tanzeel <b>Khan</b></a>
-<ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#results">Results</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#results" id="navres" hidden>Results</a></li><li><a href="#contact">Contact</a></li></ul>
 <div class="nav-cta"><a href="#contact" class="btn btn-nav btn-nav-main">Free PPC Audit</a><button class="btn btn-nav btn-nav-cal" onclick="openBookingModal()">Schedule a Call</button></div>
 </nav></header>
 
@@ -298,7 +298,9 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	  .brand-slider-wrapper {
 	    overflow: hidden;
 	    padding: 30px 0;
-	    background: #ffffff;
+	    background: #0b2228;
+	    border-top: 1px solid #164a54;
+	    border-bottom: 1px solid #164a54;
 	  }
 	  .brand-slider {
 	    display: flex;
@@ -322,18 +324,16 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	    width: auto;
 	    max-width: 120px;
 	    object-fit: contain;
-	    opacity: 0.95;
+	    filter: brightness(0) invert(1);
+	    opacity: 0.85;
 	    transition: opacity .2s;
 	  }
 	  .brand-item img:hover {
 	    opacity: 1;
 	  }
-	  .brand-item img.dark-logo {
-	    filter: invert(1) brightness(0.2); /* Make white logo dark for white background */
-	  }
 	  .brand-item p {
 	    font-size: 0.8rem;
-	    color: #52606d;
+	    color: #9fd3da;
 	    font-weight: 500;
 	  }
 	  @keyframes slide {
@@ -368,8 +368,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	    [...logos, ...logos].forEach(logo => {
 	      const div = document.createElement('div');
 	      div.className = 'brand-item';
-	      const imgClass = (logo.name === "Nutriworth" || logo.name === "Black Oak LEDs" || logo.name === "Evolve Ads Agency") ? " class=\"dark-logo\"" : "";
-		      div.innerHTML = `<img src="${logo.src}" alt="${logo.name}"${imgClass}><p>${logo.name}</p>`;
+	      div.innerHTML = `<img src="${logo.src}" alt="${logo.name}"><p>${logo.name}</p>`;
 	      slider.appendChild(div);
 	    });
 	  }
