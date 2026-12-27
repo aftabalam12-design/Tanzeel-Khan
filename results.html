@@ -143,6 +143,13 @@ h2.t{font-size:clamp(1.7rem,3.5vw,2.2rem);margin-bottom:10px}
 .alt .card{background:var(--bg)}
 .card h3{font-size:1.2rem;margin-bottom:10px;color:var(--deep)}
 .card p{color:var(--mut);font-size:.97rem;line-height:1.7}
+.result-item{position:relative;cursor:pointer}
+.result-item .card{overflow:hidden;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.result-item img{transition:transform .5s ease}
+.result-item:hover .card{transform:translateY(-7px);box-shadow:0 14px 30px rgba(14,42,48,.12);border-color:var(--sig);z-index:1}
+.result-item:hover img{transform:scale(1.06)}
+.result-item h3{transition:color .25s ease}
+.result-item:hover h3{color:var(--sig)}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
 .steps div{padding:28px;border-right:1px solid var(--line)}
 .steps div:last-child{border-right:0}
@@ -362,35 +369,6 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	  }
 	</script>
 
-	<section id="about"><div class="wrap">
-	<h2 class="t">About Tanzeel Khan</h2>
-	<p class="sub">Senior Amazon PPC &amp; Brand Manager delivering profit-first advertising for marketplace brands.</p>
-	<p style="max-width:48em;color:var(--mut)">I specialize in turning unprofitable ad accounts into scalable growth engines. My approach combines deep platform expertise — Amazon Sponsored Products, Sponsored Brands, Sponsored Display, DSP, and Walmart Connect — with a brand-owner mindset: every dollar of ad spend must earn its keep at the contribution-margin level.</p>
-	<p style="max-width:48em;color:var(--mut);margin-top:14px">I've managed six- and seven-figure monthly budgets across categories including supplements, home goods, electronics, beauty, and apparel. Whether you're launching your first product, restructuring a fragmented account, or preparing for a brand exit, I build advertising infrastructure that compounds.</p>
-	<p style="max-width:48em;color:var(--mut);margin-top:14px"><strong>Core competencies:</strong> Full-funnel campaign architecture • Search term isolation &amp; negation • Bid automation &amp; rule-based optimization • Keyword harvesting &amp; expansion • Brand Analytics &amp; Search Query Performance leverage • Walmart Connect strategy • A+ Content &amp; Brand Store conversion optimization • Profit analytics &amp; executive reporting.</p>
-	</div></section>
-
-	<section id="services" class="alt"><div class="wrap">
-	<h2 class="t">Advertising Services</h2>
-	<p class="sub">End-to-end management across Amazon Advertising and Walmart Connect — built for profitable scale.</p>
-	<div class="grid">
-	<div class="card"><h3>Amazon PPC Management</h3><p>Complete management of Sponsored Products, Sponsored Brands, and Sponsored Display. I build granular campaign structures (auto, broad, phrase, exact, product targeting), implement search term isolation workflows, optimize bids daily via rules and scripts, and scale winners while aggressively negating waste. Includes DSP remarketing and audience expansion where ROAS supports it.</p></div>
-	<div class="card"><h3>Walmart Connect Advertising</h3><p>Full-funnel Walmart Connect setup and management: Sponsored Products, Sponsored Brands, and Display. Keyword research using Walmart's proprietary signals, bid optimization by placement, and cross-platform budget allocation that respects each marketplace's unique auction dynamics. Ideal for brands diversifying off Amazon.</p></div>
-	<div class="card"><h3>Amazon Brand Management</h3><p>Strategic brand growth beyond ads: Brand Store architecture, A+ Content strategy, Brand Analytics competitive intelligence, New-to-Brand metric tracking, and catalog health audits. I align creative, merchandising, and advertising so every touchpoint reinforces conversion and lifetime value.</p></div>
-	<div class="card"><h3>PPC Audit &amp; Restructuring</h3><p>A forensic account review identifying wasted spend, structural flaws, missing match types, negative keyword gaps, bid misalignment, and budget cannibalization. Delivered as a prioritized action plan with projected savings and revenue upside — implementable by your team or mine.</p></div>
-	<div class="card"><h3>Keyword Research &amp; Listing Optimization</h3><p>High-intent keyword harvesting from Search Query Performance, Brand Analytics, and competitor reverse-ASIN analysis. Listing optimization for indexing, relevance, and conversion: title architecture, bullet hierarchy, backend search terms, and A/B testing via Manage Your Experiments.</p></div>
-	</div></div></section>
-
-	<section id="process"><div class="wrap">
-	<h2 class="t">My Methodology</h2>
-	<p class="sub">A repeatable, data-driven framework — reviewed with you at every stage.</p>
-	<div class="steps">
-	<div><h3>Audit &amp; Diagnose</h3><p>Full account forensic: search term reports, placement performance, match type distribution, negative coverage, bid rules, budget pacing, and profit margins by SKU. I quantify the waste and map the opportunity.</p></div>
-	<div><h3>Architect &amp; Strategy</h3><p>Build campaign structures aligned to your product lifecycle and margin profile. Define target ACoS/TACoS by ASIN, set break-even thresholds, design keyword harvesting funnels, and allocate budget across funnel stages.</p></div>
-	<div><h3>Optimize &amp; Iterate</h3><p>Weekly bid adjustments, search term graduation (auto→broad→exact), negative keyword expansion, placement bid modifiers, and budget rebalancing toward profitable campaigns. All changes documented with rationale.</p></div>
-	<div><h3>Scale &amp; Compound</h3><p>Systematically increase spend on winners, launch new match types and targeting, expand to DSP/Walmart, and build moats via Brand Analytics insights. Goal: predictable, profitable growth month over month.</p></div>
-	</div></div></section>
-
 	<section id="results"><div class="wrap">
 	<h2 class="t">Client Results</h2>
 	<p class="sub">Verified outcomes from managed accounts — shared with client permission.</p>
@@ -468,7 +446,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	<!-- Individual result items -->
 	<div class="result-item" data-index="0" data-images="['images/PNL%20Comparison%20(1).png', 'images/PNL%20Comparison%20(1).webp']">
 	  <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;">
-		<div style="position:relative;overflow:height;padding-top:56.25%;margin:-28px -28px 24px -28px">
+		<div style="position:relative;overflow:hidden;padding-top:56.25%;margin:-28px -28px 24px -28px">
 		  <img src="images/PNL%20Comparison%20(1).png" alt="PNL Comparison 1" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:8px 8px 0 0">
 		</div>
 		<div style="padding:20px;">
@@ -479,7 +457,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	</div>
 	<div class="result-item" data-index="1" data-images="['images/PNL%20Comparison%20(2).png', 'images/PNL%20Comparison%20(2).webp']">
 	  <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;">
-		<div style="position:relative;overflow:height;padding-top:56.25%;margin:-28px -28px 24px -28px">
+		<div style="position:relative;overflow:hidden;padding-top:56.25%;margin:-28px -28px 24px -28px">
 		  <img src="images/PNL%20Comparison%20(2).png" alt="PNL Comparison 2" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:8px 8px 0 0">
 		</div>
 		<div style="padding:20px;">
@@ -490,7 +468,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	</div>
 	<div class="result-item" data-index="2" data-images="['images/PNL%20Comparison%20(3).png', 'images/PNL%20Comparison%20(3).webp']">
 	  <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;">
-		<div style="position:relative;overflow:height;padding-top:56.25%;margin:-28px -28px 24px -28px">
+		<div style="position:relative;overflow:hidden;padding-top:56.25%;margin:-28px -28px 24px -28px">
 		  <img src="images/PNL%20Comparison%20(3).png" alt="PNL Comparison 3" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:8px 8px 0 0">
 		</div>
 		<div style="padding:20px;">
@@ -501,7 +479,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	</div>
 	<div class="result-item" data-index="3" data-images="['images/PNL%20Comparison%20(4).png', 'images/PNL%20Comparison%20(4).webp']">
 	  <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;">
-		<div style="position:relative;overflow:height;padding-top:56.25%;margin:-28px -28px 24px -28px">
+		<div style="position:relative;overflow:hidden;padding-top:56.25%;margin:-28px -28px 24px -28px">
 		  <img src="images/PNL%20Comparison%20(4).png" alt="PNL Comparison 4" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;border-radius:8px 8px 0 0">
 		</div>
 		<div style="padding:20px;">
