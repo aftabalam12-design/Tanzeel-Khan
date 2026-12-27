@@ -554,13 +554,18 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
       });
     });
 
-    // Also make the inner images clickable
+    // Make the image itself open the modal
     resultItems.forEach(item => {
       const imgs = item.querySelectorAll('img');
       imgs.forEach(img => {
         img.style.cursor = 'pointer';
         img.addEventListener('click', (e) => {
           e.stopPropagation();
+          const allImages = item.dataset.images
+            .replace(/[\[\]']/g, '')
+            .split(', ')
+            .map(u => u.replace(/^['"]|['"]$/g, ''));
+          openResultModal(allImages, 0);
         });
       });
     });
