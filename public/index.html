@@ -34,7 +34,7 @@ nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
 .logo b{color:var(--sig)}
 nav ul{display:flex;gap:24px;list-style:none;align-items:center}
 nav ul a{color:#cfe3e6;text-decoration:none;font-size:.95rem}
-nav ul a:hover{color:#fff}
+nav ul a:hover{color:#fff}.nav-highlight{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,var(--sig),#ff9a3d);color:#1b1004;font-weight:700;box-shadow:0 4px 14px rgba(255,107,10,.35);transition:transform .2s ease,box-shadow .2s ease;animation:navPop 2.6s ease-in-out infinite}.nav-highlight:hover{color:#1b1004;transform:translateY(-2px) scale(1.05);box-shadow:0 8px 20px rgba(255,107,10,.5)}.nav-highlight .nav-spark{display:inline-block;font-size:.75rem;line-height:1;animation:sparkTwinkle 1.6s ease-in-out infinite}@keyframes navPop{0%,100%{box-shadow:0 4px 14px rgba(255,107,10,.35)}50%{box-shadow:0 6px 20px rgba(255,107,10,.65)}}@keyframes sparkTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(15deg)}}@media(prefers-reduced-motion:reduce){.nav-highlight,.nav-highlight .nav-spark{animation:none}}
 .nav-cta{display:flex;gap:12px;justify-content:flex-end;align-items:center}
 .btn-nav{padding:8px 18px;font-size:.88rem;border-radius:999px;background:transparent;border:1.5px solid #9fd3da;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;transition:all .2s}
 .btn-nav:hover{background:rgba(159,211,218,.15);border-color:#fff}
@@ -154,7 +154,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <body>
 <header><nav class="wrap" aria-label="Main">
 <a href="#" class="logo">Tanzeel <b>Khan</b></a>
-<ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="results.html" id="navres">Results</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="results.html" id="navres" class="nav-highlight"><span class="nav-spark">✦</span>Client Results</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="#contact">Contact</a></li></ul>
 <div class="nav-cta"><a href="results.html" class="btn btn-nav">Our Results</a><a href="#contact" class="btn btn-nav btn-nav-main">Free PPC Audit</a><button class="btn btn-nav btn-nav-cal" onclick="openBookingModal()">Schedule a Call</button></div>
 </nav></header>
 
@@ -166,7 +166,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <p class="lead">I restructure wasted ad spend, harvest high-intent keywords, and build full-funnel campaign architectures that protect margins while growing revenue. No vanity metrics — just measurable profit impact.</p>
 <a href="#contact" class="btn btn-main">Request a free PPC audit</a>
 <button class="btn btn-cal" onclick="openBookingModal()">Schedule a Call</button>
-<a href="#services" class="btn btn-line">Explore services</a>
+<a href="results.html" class="btn btn-line">Client Results</a>
 </div>
 </div></div>
 
