@@ -546,11 +546,8 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
       item.style.backgroundImage = `url('${primarySrc}')`;
 
       item.addEventListener('click', (e) => {
-        // Collect all image URLs from this item's data attribute
-        const allImages = item.dataset.images
-          .replace(/[\[\]']/g, '')
-          .split(', ')
-          .map(u => u.replace(/^['"]|['"]$/g, ''));
+        // Open the gallery modal with all result images, starting at this one
+        const allImages = Array.from(resultItems).map(it => it.querySelector('img').src);
 
         openResultModal(allImages, 0);
       });
@@ -563,11 +560,8 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
         img.style.cursor = 'pointer';
         img.addEventListener('click', (e) => {
           e.stopPropagation();
-          const allImages = item.dataset.images
-            .replace(/[\[\]']/g, '')
-            .split(', ')
-            .map(u => u.replace(/^['"]|['"]$/g, ''));
-          openResultModal(allImages, 0);
+          const allImages = Array.from(resultItems).map(it => it.querySelector('img').src);
+          openResultModal(allImages, allImages.indexOf(img.src));
         });
       });
     });
