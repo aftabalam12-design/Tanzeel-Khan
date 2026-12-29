@@ -538,32 +538,22 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
     const resultItems = document.querySelectorAll('.result-item');
     const resultGallery = document.querySelector('.result-gallery');
 
-    resultItems.forEach((item, idx) => {
+    // Set card background images
+    document.querySelectorAll('.result-item').forEach((item) => {
       const img = item.querySelector('img');
       const primarySrc = item.dataset.images.split(', ')[0];
-
-      // Set the card background image to the primary PNG
       item.style.backgroundImage = `url('${primarySrc}')`;
-
-      item.addEventListener('click', (e) => {
-        // Open the gallery modal with all result images, starting at this one
-        const allImages = Array.from(document.querySelectorAll(".result-item")).map(it => it.querySelector("img").src);
-
-        openResultModal(allImages, 0);
-      });
+      img.style.cursor = 'pointer';
     });
 
-    // Make the image itself open the modal
-    resultItems.forEach(item => {
-      const imgs = item.querySelectorAll('img');
-      imgs.forEach(img => {
-        img.style.cursor = 'pointer';
-        img.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const allImages = Array.from(document.querySelectorAll(".result-item")).map(it => it.querySelector("img").src);
-          openResultModal(allImages, allImages.indexOf(img.src));
-        });
-      });
+    // Event delegation so Client Reviews items also open the modal
+    document.addEventListener('click', (e) => {
+      const item = e.target.closest('.result-item');
+      if (!item) return;
+      const img = (e.target.tagName === 'IMG') ? e.target : item.querySelector('img');
+      const allImages = Array.from(document.querySelectorAll('.result-item')).map(it => it.querySelector('img').src);
+      const startIndex = allImages.indexOf(img.src);
+      openResultModal(allImages, startIndex >= 0 ? startIndex : 0);
     });
   </script>
   </div></section>
