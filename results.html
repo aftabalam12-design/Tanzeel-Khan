@@ -269,6 +269,17 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 }
 @media(max-width:1024px){.hero{padding:40px 0 64px}.hero .wrap{max-width:640px}.contact{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{animation:none;width:var(--w)}}
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 32px 0}
+.filter-label{font-size:.9rem;font-weight:600;color:var(--mut);margin-right:4px}
+.filter-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--deep);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.filter-pill:hover{border-color:var(--sig);color:var(--sig)}
+.filter-pill.active{background:var(--deep);border-color:var(--deep);color:#fff}
+.filter-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.15);color:inherit;font-size:.8rem;font-weight:700}
+.filter-pill.active .filter-count{background:var(--sig);color:#1b1004}
+.filter-pill:not(.active) .filter-count{background:#eef2f7;color:var(--mut)}
+.filter-dot.cr{background:#ff6b0a}.filter-dot.cv{background:#4285f4}.filter-dot.cs{background:#0f7b4f}.filter-dot.cm{background:#9c27b0}
+@media(max-width:768px){.filter-bar{gap:8px}.filter-pill{padding:6px 12px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -371,9 +382,17 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	  }
 	</script>
 
-	<section id="results"><div class="wrap">
+	<section id="results" data-section="cr"><div class="wrap">
 	<h2 class="t">Client Results</h2>
 	<p class="sub">Verified outcomes from managed accounts — shared with client permission.</p>
+	<div class="filter-bar" id="filterBar">
+	  <span class="filter-label">Filter:</span>
+	  <button class="filter-pill active" data-filter="all">All <span class="filter-count" id="cnt-all">16</span></button>
+	  <button class="filter-pill" data-filter="cr"><span class="filter-dot cr"></span>Client Results <span class="filter-count" id="cnt-cr">8</span></button>
+	  <button class="filter-pill" data-filter="cv"><span class="filter-dot cv"></span>Client Reviews <span class="filter-count" id="cnt-cv">5</span></button>
+	  <button class="filter-pill" data-filter="cs"><span class="filter-dot cs"></span>Case Studies <span class="filter-count" id="cnt-cs">3</span></button>
+	  <button class="filter-pill" data-filter="cm"><span class="filter-dot cm"></span>Client Messages <span class="filter-count" id="cnt-cm">0</span></button>
+	</div>
 	<div class="grid">
 	<!-- Result cards with modal gallery -->
 	<div class="result-modal-backdrop" id="resultModalBackdrop" style="display:none;position:fixed;inset:0;background:rgba(14,42,48,.8);z-index:1000;backdrop-filter:blur(4px)">
@@ -558,7 +577,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
   </script>
   </div></section>
 
-	<section id="client-reviews"><div class="wrap">
+	<section id="client-reviews" data-section="cv"><div class="wrap">
 	<h2 class="t">Client Reviews</h2>
 	<p class="sub">Verified client feedback from Upwork — shared with permission.</p>
 	<div class="result-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1200px;margin:0 auto">
@@ -619,7 +638,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	</div>
 	</div>
   </div></section>
-	<section id="case-studies" class="alt"><div class="wrap">
+	<section id="case-studies" class="alt" data-section="cs"><div class="wrap">
 	<h2 class="t">Case Studies</h2>
 	<p class="sub">Deep-dive analyses of account transformations — published with explicit client approval.</p>
 	<div class="grid">
@@ -716,6 +735,45 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 <!-- Analytics: in Cloudflare, open Web Analytics, add this site, paste the snippet it gives you here. -->
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
+
+// Results filter pills
+(function(){
+  const pills = document.querySelectorAll('.filter-pill');
+  const sections = {
+    cr: document.getElementById('results'),
+    cv: document.getElementById('client-reviews'),
+    cs: document.getElementById('case-studies')
+  };
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      if (filter === 'all') {
+        Object.values(sections).forEach(s => { if(s) s.style.display = ''; });
+      } else {
+        Object.keys(sections).forEach(key => {
+          if (sections[key]) sections[key].style.display = (key === filter) ? '' : 'none';
+        });
+      }
+      // Client Messages has no content yet; show a friendly notice
+      if (filter === 'cm') {
+        let notice = document.getElementById('cm-notice');
+        if (!notice) {
+          notice = document.createElement('div');
+          notice.id = 'cm-notice';
+          notice.style.cssText = 'text-align:center;padding:40px 0;color:var(--mut)';
+          notice.textContent = 'Client messages will be added here soon.';
+          sections.cr.parentNode.insertBefore(notice, sections.cr.nextSibling);
+        }
+        notice.style.display = '';
+      } else {
+        const n = document.getElementById('cm-notice');
+        if (n) n.style.display = 'none';
+      }
+    });
+  });
+})();
 
 var FORM_ENDPOINT="/api/contact";
 
