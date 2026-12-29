@@ -547,7 +547,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 
       item.addEventListener('click', (e) => {
         // Open the gallery modal with all result images, starting at this one
-        const allImages = Array.from(resultItems).map(it => it.querySelector('img').src);
+        const allImages = Array.from(document.querySelectorAll(".result-item")).map(it => it.querySelector("img").src);
 
         openResultModal(allImages, 0);
       });
@@ -560,7 +560,7 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
         img.style.cursor = 'pointer';
         img.addEventListener('click', (e) => {
           e.stopPropagation();
-          const allImages = Array.from(resultItems).map(it => it.querySelector('img').src);
+          const allImages = Array.from(document.querySelectorAll(".result-item")).map(it => it.querySelector("img").src);
           openResultModal(allImages, allImages.indexOf(img.src));
         });
       });
