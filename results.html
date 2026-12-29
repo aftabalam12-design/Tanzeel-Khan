@@ -382,17 +382,19 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 	  }
 	</script>
 
-	<section id="results" data-section="cr"><div class="wrap">
+	<div class="wrap" style="padding-top:32px">
+<div class="filter-bar" id="filterBar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-pill active" data-filter="all">All <span class="filter-count" id="cnt-all">16</span></button>
+  <button class="filter-pill" data-filter="cr"><span class="filter-dot cr"></span>Client Results <span class="filter-count" id="cnt-cr">8</span></button>
+  <button class="filter-pill" data-filter="cv"><span class="filter-dot cv"></span>Client Reviews <span class="filter-count" id="cnt-cv">5</span></button>
+  <button class="filter-pill" data-filter="cs"><span class="filter-dot cs"></span>Case Studies <span class="filter-count" id="cnt-cs">3</span></button>
+  <button class="filter-pill" data-filter="cm"><span class="filter-dot cm"></span>Client Messages <span class="filter-count" id="cnt-cm">0</span></button>
+</div>
+</div>
+<section id="results" data-section="cr"><div class="wrap">
 	<h2 class="t">Client Results</h2>
 	<p class="sub">Verified outcomes from managed accounts — shared with client permission.</p>
-	<div class="filter-bar" id="filterBar">
-	  <span class="filter-label">Filter:</span>
-	  <button class="filter-pill active" data-filter="all">All <span class="filter-count" id="cnt-all">16</span></button>
-	  <button class="filter-pill" data-filter="cr"><span class="filter-dot cr"></span>Client Results <span class="filter-count" id="cnt-cr">8</span></button>
-	  <button class="filter-pill" data-filter="cv"><span class="filter-dot cv"></span>Client Reviews <span class="filter-count" id="cnt-cv">5</span></button>
-	  <button class="filter-pill" data-filter="cs"><span class="filter-dot cs"></span>Case Studies <span class="filter-count" id="cnt-cs">3</span></button>
-	  <button class="filter-pill" data-filter="cm"><span class="filter-dot cm"></span>Client Messages <span class="filter-count" id="cnt-cm">0</span></button>
-	</div>
 	<div class="grid">
 	<!-- Result cards with modal gallery -->
 	<div class="result-modal-backdrop" id="resultModalBackdrop" style="display:none;position:fixed;inset:0;background:rgba(14,42,48,.8);z-index:1000;backdrop-filter:blur(4px)">
