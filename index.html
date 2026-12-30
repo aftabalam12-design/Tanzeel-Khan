@@ -732,7 +732,7 @@ var navLi=document.querySelector("li.nav-services");
 if(navLi){
   var svcHideTimer=null;
   function svcShow(){clearTimeout(svcHideTimer);navLi.classList.add("svc-hover");}
-  function svcHide(){clearTimeout(svcHideTimer);svcHideTimer=setTimeout(function(){navLi.classList.remove("svc-hover");},500);}
+  function svcHide(){clearTimeout(svcHideTimer);svcHideTimer=setTimeout(function(){navLi.classList.remove("svc-hover");},300);}
   if(window.matchMedia("(hover:hover)").matches){
     navLi.addEventListener("mouseenter",svcShow);
     navLi.addEventListener("mouseleave",svcHide);
