@@ -299,12 +299,30 @@ footer{background:#071d21;color:#7fb4bc;text-align:center;padding:22px;font-size
 }
 @media(max-width:1024px){.hero{padding:40px 0 64px}.hero .wrap{max-width:640px}.contact{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{animation:none;width:var(--w)}}
+li.nav-services{position:relative}
+li.nav-services a.nav-highlight{display:inline-flex;align-items:center;gap:6px}
+.svc-caret{font-size:.6rem;line-height:1;margin-left:1px;animation:sparkTwinkle 2.4s ease-in-out infinite}
+@media(hover:hover){
+li.nav-services:hover>.svc-caret,
+li.nav-services:focus-within>.svc-caret{animation:none;transform:rotate(180deg);transition:transform .2s ease}
+}
+.svc-dropdown{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:100;min-width:300px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(14,42,48,.18);padding:6px;max-height:calc(100vh - 160px);overflow:auto}
+li.nav-services:hover>.svc-dropdown,
+li.nav-services:focus-within>.svc-dropdown,
+li.nav-services.svc-open>.svc-dropdown{display:block}
+.svc-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--ink);line-height:1.3}
+.svc-item:hover{background:#eef3f8}
+.svc-item:focus-visible{outline:2px solid var(--sig);outline-offset:1px}
+.svc-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;background:rgba(255,107,10,.12);border-radius:6px;font-size:.9rem}
+.svc-text strong{display:block;font-size:.9rem;color:var(--deep);font-weight:700}
+.svc-text small{display:block;font-size:.78rem;color:var(--mut);margin-top:2px}
+@media(max-width:800px){.svc-dropdown{position:fixed;top:64px;left:0;right:0;min-width:0;max-height:calc(100vh - 120px);border-radius:0;border-left:none;border-right:none}}
 </style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Main">
 <a href="#" class="logo">Tanzeel <b>Khan</b></a>
-<ul><li><a href="#about">About</a></li><li><a href="services.html" class="nav-highlight"><span class="nav-spark">✦</span>Services</a></li><li><a href="#case-studies">Case Studies</a></li><li><a href="results.html" id="navres" class="nav-highlight"><span class="nav-spark">✦</span>Client Results</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul><li><a href="#about">About</a></li><li class="nav-services"><a href="services.html" class="nav-highlight"><span class="nav-spark">✦</span>Services <span class="svc-caret">▾</span></a><div class="svc-dropdown" role="menu"><a class="svc-item" href="services.html#ppc" role="menuitem"><span class="svc-icon">📈</span><span class="svc-text"><strong>PPC &amp; Advertising</strong><small>Amazon Sponsored Products, Brands, Display, DSP</small></span></a><a class="svc-item" href="services.html#listing" role="menuitem"><span class="svc-icon">🔍</span><span class="svc-text"><strong>Listing &amp; SEO Optimisation</strong><small>Keyword research, listing &amp; A+ content optimization</small></span></a><a class="svc-item" href="services.html#catalogue" role="menuitem"><span class="svc-icon">📦</span><span class="svc-text"><strong>Catalogue Management</strong><small>Catalog health, listings sync, variation fixes</small></span></a><a class="svc-item" href="services.html#creative" role="menuitem"><span class="svc-icon">🎨</span><span class="svc-text"><strong>Creative &amp; A+ Content</strong><small>A+ content, brand store, creative assets</small></span></a><a class="svc-item" href="services.html#account" role="menuitem"><span class="svc-icon">⚙️</span><span class="svc-text"><strong>Full Account Management</strong><small>End-to-end Amazon &amp; Walmart account ops</small></span></a><a class="svc-item" href="services.html#growth" role="menuitem"><span class="svc-icon">🚀</span><span class="svc-text"><strong>Brand Growth &amp; Expansion</strong><small>Brand growth strategy, new markets, scaling</small></span></a></div></li><li><a href="#case-studies">Case Studies</a></li><li><a href="results.html" id="navres" class="nav-highlight"><span class="nav-spark">✦</span>Client Results</a></li><li><a href="#contact">Contact</a></li></ul>
 <div class="nav-cta"><a href="#contact" class="btn btn-nav btn-nav-main">Free PPC Audit</a><button class="btn btn-nav btn-nav-cal" onclick="openBookingModal()">Schedule a Call</button></div>
 </nav></header>
 
@@ -709,6 +727,20 @@ bookingForm.addEventListener("submit",async function(e){
 modal.addEventListener("click",function(e){
   if(e.target===modal)closeBookingModal();
 });
+
+var navLi=document.querySelector("li.nav-services");
+if(navLi){
+  navLi.addEventListener("click",function(e){
+    if(e.target.closest(".svc-dropdown"))return;
+    if(window.matchMedia("(max-width:800px)").matches){
+      e.preventDefault();
+      navLi.classList.toggle("svc-open");
+    }
+  });
+  document.addEventListener("click",function(e){
+    if(!navLi.contains(e.target))navLi.classList.remove("svc-open");
+  });
+}
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&modal.classList.contains("active"))closeBookingModal();
 });

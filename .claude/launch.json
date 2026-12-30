@@ -4,8 +4,7 @@
     {
       "name": "preview-tanzeel-khan",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["http-server", "C:/tmp/tanzeel-khan", "-p", "3001", "--cors"],
-      "url": "http://localhost:3001",
+      "runtimeArgs": ["wrangler", "pages", "dev", ".", "--port", "3001"],
       "port": 3001
     }
   ]
